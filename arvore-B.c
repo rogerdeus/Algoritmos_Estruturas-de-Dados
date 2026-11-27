@@ -32,7 +32,7 @@ struct retornoRecursao
 //funcao que insere uma chave no no/
 ///////////////////////////////////
 
-struct no *inserirChaveNafolha(struct no *raiz, int numero)
+void inserirChaveNafolha(struct no *raiz, int numero, struct no *filho)
 {
     //contador
     int i = 0;
@@ -43,9 +43,79 @@ struct no *inserirChaveNafolha(struct no *raiz, int numero)
 
     for (i = 0 ; i < raiz -> qtdChaves ; i++){
         //não precisa percorrer o vetor inteiro
-        if(raiz ->chaves[i] < numero){
-            
+        if(numero < raiz ->chaves[i] < numero){
+            encontrei = 1;
+            lugarcerto = 1;
+            break;
+
         }
+    }
+    if(! encontrei){
+        lugarcerto = raiz -> qtdChaves;
+    }
+
+    for(i = raiz ->qtdChaves ; i >= lugarcerto ; i--){
+        raiz -> chaves[i + 1] = raiz -> chaves[i];
+        raiz -> filhos[i + 2] = raiz -> filhos[i + 1];
+    }
+    raiz -> chaves[lugarcerto] = numero;
+    raiz -> filhos[lugarcerto] = filho;
+
+    raiz -> qtdChaves++;
+
+}
+
+//funcao que imprime as chaves de um no
+
+void imprimir_chavesDONO(struct no *raiz){
+    int i = 0;
+    for (int i = 0; i < raiz -> qtdChaves; i++)
+    {
+        printf("%d", raiz -> chaves[i]);
+    }
+    printf("\n");
+}
+
+
+//////////////////////
+//funcao recursivo
+
+struct retornoRecursao *inserirChaveNafolhaRecursivo(struct no *raiz, int chave, struct no *filho)
+{
+    int i = 0;
+
+    if((! raiz -> folha) && (filho == NULL)){
+        int indiceFilho = 0;
+        int encontrei = 0;
+
+        for (i = 0 ; i < raiz ->qtdChaves ; i++){
+            if(raiz ->chaves[i] > chave){
+                indiceFilho = i;
+                encontrei = i;
+                break;
+            }
+
+        }
+        if(! encontrei){
+            indiceFilho = raiz -> qtdChaves;
+        }
+
+        struct retornoRecursao *retorno = inserirChaveNafolhaRecursivo(
+            raiz ->filhos[indiceFilho], chave, filho
+        );
+
+        if(retorno != NULL){
+            retorno = inserirChaveNafolhaRecursivo(
+                raiz, retorno ->chaveDoMeio, retorno ->filhoDoMeio
+            );
+        }
+        return retorno;
+    }
+
+    if(raiz ->qtdChaves < quantidade_chave)
+    {
+        inserirChaveNafolha(raiz, chave, filho);
+        return NULL;
     }
 }
 

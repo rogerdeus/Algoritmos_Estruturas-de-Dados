@@ -117,6 +117,22 @@ struct retornoRecursao *inserirChaveNafolhaRecursivo(struct no *raiz, int chave,
         inserirChaveNafolha(raiz, chave, filho);
         return NULL;
     }
+
+    int indiceDoMeio = (raiz ->qtdChaves / 2);
+    int chaveDoMeio = raiz ->chaves[indiceDoMeio];
+
+    struct no *novoNo = (struct no *) malloc(sizeof(struct no));
+    novoNo ->folha = raiz ->folha;
+
+    int novoIndice = 0;
+    for(i = (indiceDoMeio + 1); i < raiz ->qtdChaves ; i++)
+    {
+        novoNo ->chaves[novoIndice] = raiz ->chaves[i];
+        novoNo ->filhos[novoIndice] = raiz ->filhos[i];
+        novoIndice++;
+    }
+    novoNo ->filhos[novoIndice] = raiz ->filhos[raiz ->qtdChaves];
+    
 }
 
 

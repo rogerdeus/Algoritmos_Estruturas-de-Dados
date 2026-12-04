@@ -43,7 +43,7 @@ void inserirChaveNafolha(struct no *raiz, int numero, struct no *filho)
 
     for (i = 0 ; i < raiz -> qtdChaves ; i++){
         //não precisa percorrer o vetor inteiro
-        if(numero < raiz ->chaves[i] < numero){
+        if(numero < raiz ->chaves[i]){
             encontrei = 1;
             lugarcerto = 1;
             break;
@@ -112,6 +112,8 @@ struct retornoRecursao *inserirChaveNafolhaRecursivo(struct no *raiz, int chave,
         return retorno;
     }
 
+
+
     if(raiz ->qtdChaves < quantidade_chave)
     {
         inserirChaveNafolha(raiz, chave, filho);
@@ -149,5 +151,54 @@ struct retornoRecursao *inserirChaveNafolhaRecursivo(struct no *raiz, int chave,
     return retorno;
 }
 
+struct no *inserirChaveNaArvore(struct no *raiz, int chave)
+{
+    struct retornoRecursao *retorno = inserirChaveNafolhaRecursivo(raiz,chave,NULL);
 
-int main(){}
+    if(retorno == NULL)
+    {
+        return raiz;
+    }
+
+    struct no *novaRaiz = (struct no *)malloc(sizeof(struct no));
+    novaRaiz ->folha = 0;
+    novaRaiz ->qtdChaves =1;
+    novaRaiz ->chaves[0] = retorno ->chaveDoMeio;
+    novaRaiz ->filhos[0] = raiz;
+    novaRaiz ->filhos[1] = retorno -> filhoDoMeio;
+    return novaRaiz;
+}
+
+void imprimir(struct no *raiz, char *indentacao){
+    if (raiz == NULL)return;
+
+    printf("%s", indentacao);
+    imprimir_chavesDONO(raiz);
+
+    char *temp = (char *) malloc(1024 * sizeof(char));
+    strcpy(temp, indentacao);
+    strcat(temp, "___");
+
+    int i = 0;
+    for(i = 0 ; i < raiz ->qtdChaves + 1 ; i++){
+        imprimir(raiz ->filhos[i], temp);
+    }
+}
+
+
+int main(){
+    struct no *raiz = (struct no *) malloc(sizeof(struct no));
+    raiz -> qtdChaves = 0;
+    raiz ->folha = 1;
+
+    time_t t;
+    srand(time(&t));
+
+    int i =0;
+    int tamanho = 10;
+    for(i = 0 ; i < tamanho; i++){
+        raiz = inserirChaveNaArvore(raiz, rand() % tamanho);
+    }
+
+    imprimir(raiz, "");
+}

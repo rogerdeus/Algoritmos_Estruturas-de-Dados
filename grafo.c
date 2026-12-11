@@ -6,7 +6,7 @@
 
 ///////////////declracao de constante 
 
-#define QTD_vertices 4
+#define QTD_vertices 1000
 
 void construir(int matrizAdjacencias[QTD_vertices][QTD_vertices], int aleatorio){
     int adjacencia = 0;
@@ -59,7 +59,11 @@ void procurarMaiorGrau(int matrizAdjacencias[QTD_vertices][QTD_vertices])
     int vertice =0;
 
     for(i =0 ; i< QTD_vertices ; i++)
-    {
+    { 
+        contador = 0;
+            for(j =0 ; j< QTD_vertices ; j++){
+
+            
         if(matrizAdjacencias[i][j]){
             contador++;
 
@@ -68,6 +72,7 @@ void procurarMaiorGrau(int matrizAdjacencias[QTD_vertices][QTD_vertices])
             vertice = i;
             maiorGrau = contador;
         }
+    }
     }
     printf("o maior vertice mais popular e %d com grau %d\n", vertice, maiorGrau);
 }
@@ -90,7 +95,7 @@ int main(){
         
     }
 
-    construir(grafo, 0);
+    construir(grafo, 1);
     imprimir(grafo);
     procurarMaiorGrau(grafo);
 }
